@@ -9,7 +9,7 @@ import Message from "../components/Message";
 
 const emptyForm = { organisationName: "", contactName: "", registrationNumber: "", phone: "", district: "" };
 
-// The five inputs, so the form and the table header are written once
+// Used for both the form inputs and the table header
 const FIELDS = [
   { name: "organisationName", label: "Organisation name" },
   { name: "contactName", label: "Contact name" },
@@ -44,8 +44,8 @@ export default function RecipientPage() {
     loadRecipients();
   }, []);
 
-
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -82,7 +82,7 @@ export default function RecipientPage() {
     }
   };
 
-  // R6: search on the backend
+  // The search itself runs on the backend
   const handleSearch = async () => {
     setLoading(true);
     try {
@@ -96,7 +96,6 @@ export default function RecipientPage() {
     }
   };
 
-  // R6: empty the input and load everything again
   const showAll = () => {
     setSearchText("");
     loadRecipients();
@@ -125,7 +124,7 @@ export default function RecipientPage() {
 
       <div className="toolbar">
         <input
-          placeholder="Search by organisationName"
+          placeholder="Search by organisation name"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
         />
@@ -153,7 +152,7 @@ export default function RecipientPage() {
                 <td>{r.phone}</td>
                 <td>{r.district}</td>
                 <td className="row-actions">
-                  <Link className="btn-small btn-link" to={"/recipients/" + r.registrationNumber + "/collected-items"}>History</Link>
+                  <Link className="btn-small btn-link" to={`/recipients/${r.registrationNumber}/collected-items`}>History</Link>
                   <button className="btn-small" onClick={() => startEdit(r)}>Edit</button>
                   <button className="btn-small btn-danger" onClick={() => handleDelete(r.id)}>Delete</button>
                 </td>
