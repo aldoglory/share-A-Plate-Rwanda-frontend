@@ -6,6 +6,7 @@ import CollectionPointPage from "./pages/CollectionPointPage";
 import RecipientPage from "./pages/RecipientPage";
 import DonorPage from "./pages/DonorPage";
 import DonorDetailPage from "./pages/DonorDetailPage";
+import DonationPage from "./pages/DonationPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
                 <Route path="donors" element={<DonorPage />} />
 
                 <Route path="donors/:id" element={<DonorDetailPage />} />
+                        <Route path="donations" element={<DonationPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
